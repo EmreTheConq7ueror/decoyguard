@@ -11,6 +11,10 @@ jobs:
       matrix:
         os: [windows-latest, ubuntu-latest]
         python: ["3.9", "3.12", "3.13"]
+        exclude:
+          # the current ubuntu runner image no longer ships CPython 3.9
+          - os: ubuntu-latest
+            python: "3.9"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
