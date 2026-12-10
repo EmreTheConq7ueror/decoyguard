@@ -86,8 +86,8 @@ Durum dosyaları `%LOCALAPPDATA%\DecoyGuard` altındadır (`DECOYGUARD_HOME` ile
 
 ## Durum ve dürüst sınırlar
 
-* Doğrulananlar: yem üretimi, güvenli yerleştirme/kaldırma, puanlama, kanıt zinciri, sızıntı avı, poll arka ucu (gerçek atime tabanlı okuma tespiti dahil), süreç tanıma + öldürme yolu, Event Log API altyapısı (`wevtapi`, System günlüğüne karşı) ve örnek olaylardan 4663 ayrıştırma.
-* **Henüz yönetici yetkili canlı bir Windows'ta uçtan uca doğrulanmadı:** SACL uygulama ve Security günlüğü okuma döngüsü (`decoyguard arm` / `watch --backend audit`). Belgelenmiş Windows davranışına göre yazıldı; lütfen `decoyguard doctor` çıktısıyla geri bildirim verin.
+* Doğrulananlar: yem üretimi, güvenli yerleştirme/kaldırma, puanlama, kanıt zinciri, sızıntı avı, poll arka ucu (gerçek atime tabanlı okuma tespiti dahil), süreç tanıma + öldürme yolu ve 4663 ayrıştırma. Birim testleri CI'da Windows ve Linux'ta çalışır.
+* **Yönetici yetkili Windows 11'de canlı doğrulandı:** `arm` (denetim politikası + tüm yemlere SACL), Security günlüğü okuma döngüsü ve süreç tanıma. Bir PowerShell oturumundan üç yemin okunması, `audit` arka ucuyla tam pid, exe, imza, komut satırı ve ebeveyn süreç bilgisiyle `şüpheli` → `zararlı` yükselmesi üretti (puan 35 → 40 → 75). Canlıda yalnızca uyarı modu denendi; `--respond suspend|kill` kum havuzu demosunda test edildi, canlı bir audit olayına karşı henüz denenmedi.
 * Yemi hiç açmayan stealer (fileless, sadece canlı tarayıcı belleğini hedefleyen veya bu yolları tanıyan) dosya yemiyle yakalanmaz; DecoyGuard EDR/AV'nin yerine değil, tamamlayıcısıdır.
 * Yem blob'ları çözülemez; DPAPI/AES-GCM çözümünü doğrulayan stealer kayıtları okuduktan *sonra* atar - tespit yine tetiklenir ama çalınan veri boş görünür.
 * Kanıt günlüğünün *sonunu* kesmek yerel olarak anlaşılamaz; cihaz dışı çıpa olarak webhook kullanın.

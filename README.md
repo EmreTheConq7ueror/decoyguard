@@ -93,8 +93,8 @@ All content is fake: reserved fictional domains (`contoso.com`, `example.com`), 
 
 ## Status and honest limits
 
-* Verified in CI/dev: decoy generation, safe planting/removal, scoring, evidence chain, leak hunting, poll backend (incl. real atime-based read detection), attribution + kill path, Event Log API plumbing (`wevtapi` against the System log) and 4663 parsing from sample events.
-* **Not yet validated end-to-end on a live elevated Windows host:** SACL application and the Security-log read loop (`decoyguard arm` / `watch --backend audit`). They follow documented Windows behaviour, but please run `decoyguard doctor` and report what you see.
+* Verified: decoy generation, safe planting/removal, scoring, evidence chain, leak hunting, poll backend (incl. real atime-based read detection), attribution + kill path, and 4663 parsing. Unit tests run in CI on Windows and Linux.
+* **Verified live on Windows 11 (elevated):** `arm` (audit policy + SACLs on all decoys), the Security-log read loop and process attribution. Reading three decoys from a PowerShell session produced a `suspicious` -> `malicious` escalation (score 35 -> 40 -> 75) with the exact pid, exe, signature, command line and parent process, via the `audit` backend. Only alert mode was exercised live; `--respond suspend|kill` was tested in the sandbox demo, not yet against a live audit event.
 * A stealer that never opens the decoy (fileless, targets only live browser memory, or recognises these paths) is not caught by file bait; DecoyGuard complements, not replaces, EDR/AV.
 * Decoy blobs are not decryptable, so a stealer that validates DPAPI/AES-GCM decryption will discard the entries *after* reading them - detection still fires, but the stolen data will look empty rather than juicy.
 * Truncating the *tail* of the evidence log cannot be detected locally; use the webhook as an off-box anchor.
